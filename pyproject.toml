@@ -1,17 +1,31 @@
 [project]
-name = "my-agent-project"
+name = "study-tutor"
 version = "0.1.0"
-description = "Add your description here"
+description = "Answers questions from my course PDFs and cites the file and page"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
-    "crewai[openai]>=1.14.4",
-    "crewai-tools>=1.14.4",
-    "faiss-cpu>=1.13.2",
-    "langchain-groq>=1.1.2",
-    "pypdf>=6.11.0",
-    "python-dotenv>=1.2.2",
-    "sentence-transformers>=5.4.1",
-    "setuptools>=82.0.1",
-    "tavily-python>=0.7.24",
+    "groq",
+    "numpy",
+    "pypdfium2",
+    "python-dotenv",
+    "sentence-transformers",
+    "streamlit",
+    "torch",
 ]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+# Take torch from the CPU-only index, so no CUDA packages are downloaded.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }

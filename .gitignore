@@ -1,13 +1,14 @@
-# Python-generated files
+# Course PDFs and anything made from their text: never commit these
+notes/
+index/
+cache/
+*.pdf
+
+# Secrets
+.env
+
+# Python
 __pycache__/
 *.py[oc]
-build/
-dist/
-wheels/
-*.egg-info
-
-# Virtual environments
-.venv
-.env
-__pycache__/
 .venv/
+.pytest_cache/
