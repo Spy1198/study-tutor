@@ -37,6 +37,10 @@ def test_other_citation_styles(reply):
     assert add_citations(reply, HITS)[1] == HITS
 
 
+def test_there_is_always_one_space_before_a_citation():
+    assert add_citations("One way【2】.", HITS)[0] == "One way (de.pdf, p. 7)."
+
+
 def test_invented_source_number_is_removed():
     assert add_citations("Fact [9]", HITS) == ("Fact", [])
 

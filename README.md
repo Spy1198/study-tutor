@@ -2,6 +2,8 @@
 
 Ask a question about your course PDFs and get a short answer that cites the file and page it came from. If the answer is not in the PDFs, it is meant to say "Not in your notes."
 
+![The app answering a question about diodes, with the lecture and page it used](screenshot.png)
+
 I built this with Claude Code's help.
 
 ## What it does
@@ -93,7 +95,7 @@ The 30 questions were drafted with Claude Code. I then checked each one against 
 - The test set is small, so a difference of one or two questions means little.
 - Each question has one correct page. If another page also has the answer, finding that one counts as a miss.
 - The search method was chosen on the same questions that are reported here.
-- A citation shows where the model says a fact came from. The code does not check that the page supports it.
+- A citation shows where the model says a fact came from. The code does not check that the page supports it, and sometimes it does not fully. Asked why DRAM needs refresh, it said the charge in the capacitor leaks away and cited a slide. That is true, but the slide only says that DRAM uses a capacitor and needs refresh.
 - PDF text is marked as content and the model is told not to follow instructions in it. That lowers the risk but does not remove it.
 - The question and the matching pages are sent to Groq, if you use a key.
 

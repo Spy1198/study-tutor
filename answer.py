@@ -127,10 +127,11 @@ def add_citations(reply, hits):
                 labels.append(page_label(hit))
                 if hit not in cited:
                     cited.append(hit)
-        return f"({'; '.join(labels)})" if labels else ""
+        return f" ({'; '.join(labels)})" if labels else ""
 
     # Matches [2] and [1, 3]. This model sometimes writes 【2】 or 【2†source】 instead.
-    text = re.sub(r"[\[【](\d+(?:\s*,\s*\d+)*)(?:†[^】\]]*)?[\]】]", replace, reply)
+    # It also takes the spaces before it, so there is always exactly one.
+    text = re.sub(r"[^\S\n]*[\[【](\d+(?:\s*,\s*\d+)*)(?:†[^】\]]*)?[\]】]", replace, reply)
     return text.strip(), cited
 
 
