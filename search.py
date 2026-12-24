@@ -20,6 +20,8 @@ from read_notes import load_notes
 
 INDEX_DIR = Path("index")
 MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"  # about 90 MB, fine on a CPU
+# The method used for answers. On my draft questions "embedding" did best (results.md).
+DEFAULT_METHOD = "embedding"
 
 # Words so common that matching them says nothing about the topic.
 STOP_WORDS = set("a an and are as at be by do does for from how in is it of on or "
@@ -110,7 +112,7 @@ class Index:
         self.embed = embed
         self.bm25 = BM25([chunk["text"] for chunk in chunks])
 
-    def search(self, question, method="combined", top=5):
+    def search(self, question, method=DEFAULT_METHOD, top=5):
         """Return the best chunks, best first. Each also gets its cosine similarity."""
         similarity = self.vectors @ normalize(self.embed([question]))[0]
         by_embedding = ranking(similarity)

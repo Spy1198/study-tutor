@@ -1,0 +1,272 @@
+[
+  {
+    "id": 1,
+    "question": "Once a sequence is in the database and has its ID, can someone go back and change it?",
+    "answerable": true,
+    "file": "Bioinformatics for AI Engineers.pdf",
+    "page": 5,
+    "answer": "No, it is fixed once it has an accession number.",
+    "checked": false
+  },
+  {
+    "id": 2,
+    "question": "In the protein-only file format, how can I tell where one record stops?",
+    "answerable": true,
+    "file": "Bioinformatics for AI Engineers.pdf",
+    "page": 19,
+    "answer": "It ends with two slashes.",
+    "checked": false
+  },
+  {
+    "id": 3,
+    "question": "What is it called when several protein chains fit together to make one working unit?",
+    "answerable": true,
+    "file": "Biomolecules-Proteins-Carbs.pdf",
+    "page": 10,
+    "answer": "Quaternary structure.",
+    "checked": false
+  },
+  {
+    "id": 4,
+    "question": "What's the difference between the alpha and beta links that join two sugars?",
+    "answerable": true,
+    "file": "Biomolecules-Proteins-Carbs.pdf",
+    "page": 17,
+    "answer": "Whether the OH on carbon 1 is below or above the ring.",
+    "checked": false
+  },
+  {
+    "id": 5,
+    "question": "How does my body stop things like temperature and pH from drifting?",
+    "answerable": true,
+    "file": "Characteristics-Organisation of Organisms 15th Sept.pdf",
+    "page": 10,
+    "answer": "Homeostasis, using feedback.",
+    "checked": false
+  },
+  {
+    "id": 6,
+    "question": "If I get one version of a gene from each parent, why might only one of them show?",
+    "answerable": true,
+    "file": "Characteristics-Organisation of Organisms 15th Sept.pdf",
+    "page": 13,
+    "answer": "The dominant allele is expressed and the recessive one is not.",
+    "checked": false
+  },
+  {
+    "id": 7,
+    "question": "Which sequencing machine senses acidity instead of light?",
+    "answerable": true,
+    "file": "Genome Sequencing.pdf",
+    "page": 5,
+    "answer": "Ion Torrent.",
+    "checked": false
+  },
+  {
+    "id": 8,
+    "question": "Why do most electrons make it straight through the middle layer of an NPN transistor?",
+    "answerable": true,
+    "file": "Lec 7,8.pdf",
+    "page": 3,
+    "answer": "The base is thin and lightly doped, so few combine with holes.",
+    "checked": false
+  },
+  {
+    "id": 9,
+    "question": "What does beta tell me about a transistor, and how big is it normally?",
+    "answerable": true,
+    "file": "Lec 7,8.pdf",
+    "page": 8,
+    "answer": "Change in collector current over change in base current; 20 to 500.",
+    "checked": false
+  },
+  {
+    "id": 10,
+    "question": "How many volts does a silicon diode need before it really starts conducting?",
+    "answerable": true,
+    "file": "Lecture 5,6.pdf",
+    "page": 28,
+    "answer": "0.7 V.",
+    "checked": false
+  },
+  {
+    "id": 11,
+    "question": "How can I make the bumpy output of a rectifier flatter?",
+    "answerable": true,
+    "file": "Lecture 5,6.pdf",
+    "page": 37,
+    "answer": "Put a capacitor in parallel with the load.",
+    "checked": false
+  },
+  {
+    "id": 12,
+    "question": "Which kind of diode can I use to hold a voltage steady?",
+    "answerable": true,
+    "file": "Lecture 5,6.pdf",
+    "page": 46,
+    "answer": "A Zener diode.",
+    "checked": false
+  },
+  {
+    "id": 13,
+    "question": "Which family of logic chips is the quickest?",
+    "answerable": true,
+    "file": "Lecture _12_13.pdf",
+    "page": 18,
+    "answer": "ECL.",
+    "checked": false
+  },
+  {
+    "id": 14,
+    "question": "If my function has n inputs, how many boxes do I draw in the grid for simplifying it?",
+    "answerable": true,
+    "file": "Lecture _12_13.pdf",
+    "page": 20,
+    "answer": "2 to the power n.",
+    "checked": false
+  },
+  {
+    "id": 15,
+    "question": "What separates parts that can give power to a circuit from parts that can't?",
+    "answerable": true,
+    "file": "Lecture_2,3,4.pdf",
+    "page": 5,
+    "answer": "Active components supply energy, passive ones do not.",
+    "checked": false
+  },
+  {
+    "id": 16,
+    "question": "Where does a coil keep the energy it stores?",
+    "answerable": true,
+    "file": "Lecture_2,3,4.pdf",
+    "page": 37,
+    "answer": "In a magnetic field.",
+    "checked": false
+  },
+  {
+    "id": 17,
+    "question": "Why does main memory have to be topped up all the time but cache doesn't?",
+    "answerable": true,
+    "file": "Lecture_22_Memory_Fundamentals_RAM_ROM.pdf",
+    "page": 3,
+    "answer": "DRAM uses capacitors, SRAM uses flip-flops.",
+    "checked": false
+  },
+  {
+    "id": 18,
+    "question": "Which memory chip do you wipe by shining UV light on it?",
+    "answerable": true,
+    "file": "Lecture_22_Memory_Fundamentals_RAM_ROM.pdf",
+    "page": 4,
+    "answer": "EPROM.",
+    "checked": false
+  },
+  {
+    "id": 19,
+    "question": "Where do people actually use codes that change just one bit at a time?",
+    "answerable": true,
+    "file": "Module_2_Lecture_9_10.pdf",
+    "page": 18,
+    "answer": "Converters, position encoders, K-maps, error correction.",
+    "checked": false
+  },
+  {
+    "id": 20,
+    "question": "How much of the world's harvest is lost to bugs and disease each year?",
+    "answerable": true,
+    "file": "Lecure-2 Special Topics Module-III AI-ML Applied in Biology Mechanisms.pdf",
+    "page": 33,
+    "answer": "Up to 40%.",
+    "checked": false
+  },
+  {
+    "id": 21,
+    "question": "How did a computer find a new antibiotic among old medicines?",
+    "answerable": true,
+    "file": "Lecure-2 Special Topics Module-III AI-ML Applied in Biology Mechanisms.pdf",
+    "page": 14,
+    "answer": "A trained network ranked existing drugs and picked halicin.",
+    "checked": false
+  },
+  {
+    "id": 22,
+    "question": "Why does one end of a membrane fat like water while the other end avoids it?",
+    "answerable": true,
+    "file": "biomolecules.pdf",
+    "page": 34,
+    "answer": "The phosphate is hydrophilic, the fatty acid tails are hydrophobic.",
+    "checked": false
+  },
+  {
+    "id": 23,
+    "question": "What does the DNA that doesn't make any protein actually do?",
+    "answerable": true,
+    "file": "Nuceleic Acids- DNA RNA.pdf",
+    "page": 19,
+    "answer": "It controls when, where and how strongly genes are on.",
+    "checked": false
+  },
+  {
+    "id": 24,
+    "question": "What is the big storage bag in a plant cell for?",
+    "answerable": true,
+    "file": "lecture 1.pdf",
+    "page": 42,
+    "answer": "The vacuole stores water, nutrients and waste.",
+    "checked": false
+  },
+  {
+    "id": 25,
+    "question": "How do molecules get in and out of the nucleus?",
+    "answerable": true,
+    "file": "lecture 1.pdf",
+    "page": 43,
+    "answer": "Through pores in the nuclear envelope.",
+    "checked": false
+  },
+  {
+    "id": 26,
+    "question": "How do I set the blinking speed of a 555 timer?",
+    "answerable": false,
+    "file": null,
+    "page": null,
+    "answer": "Not in the notes.",
+    "checked": false
+  },
+  {
+    "id": 27,
+    "question": "How does a Fourier transform split a signal into frequencies?",
+    "answerable": false,
+    "file": null,
+    "page": null,
+    "answer": "Not in the notes.",
+    "checked": false
+  },
+  {
+    "id": 28,
+    "question": "How many ATP do you get from one turn of the Krebs cycle?",
+    "answerable": false,
+    "file": null,
+    "page": null,
+    "answer": "Not in the notes.",
+    "checked": false
+  },
+  {
+    "id": 29,
+    "question": "What's the difference between the lytic and lysogenic cycles of a virus?",
+    "answerable": false,
+    "file": null,
+    "page": null,
+    "answer": "Not in the notes.",
+    "checked": false
+  },
+  {
+    "id": 30,
+    "question": "How do I work out the gain of an inverting op-amp?",
+    "answerable": false,
+    "file": null,
+    "page": null,
+    "answer": "Not in the notes.",
+    "checked": false
+  }
+]
