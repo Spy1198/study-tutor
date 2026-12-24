@@ -5,7 +5,7 @@ import pytest
 
 from search import Index, normalize, tokenize
 
-VOCABULARY = ["cell", "membrane", "nucleus", "diode", "current", "voltage", "resistor"]
+VOCABULARY = tokenize("cell membrane nucleus diode current voltage resistor")
 
 CHUNKS = [
     {"file": "bio.pdf", "page": 1, "text": "The cell membrane surrounds the cell."},
@@ -16,8 +16,13 @@ CHUNKS = [
 
 
 def fake_embed(texts):
-    """Count the vocabulary words. The small constant avoids an all-zero vector."""
-    return np.array([[tokenize(text).count(word) + 0.01 for word in VOCABULARY] for text in texts])
+    """Count the vocabulary words. The last number is 1 if there are none."""
+    vectors = []
+    for text in texts:
+        words = tokenize(text)
+        counts = [words.count(word) for word in VOCABULARY]
+        vectors.append(counts + [0 if any(counts) else 1])
+    return np.array(vectors)
 
 
 @pytest.fixture

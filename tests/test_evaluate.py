@@ -6,7 +6,7 @@ from evaluate import answer_scores, make_report, search_scores
 QUESTIONS = [
     {"question": "Which way does diode current flow?", "answerable": True,
      "file": "de.pdf", "page": 7, "checked": False},
-    {"question": "What does the nucleus store?", "answerable": True,
+    {"question": "What does the cell nucleus store?", "answerable": True,
      "file": "bio.pdf", "page": 1, "checked": False},  # wrong page on purpose
     {"question": "Who invented pizza?", "answerable": False,
      "file": None, "page": None, "checked": False},
@@ -24,15 +24,20 @@ def test_search_scores(index):
 
 
 def test_answer_scores(index):
-    assert answer_scores(QUESTIONS, index, fake_model) == {
-        "refused correctly": 1, "refused wrongly": 0, "cited the right page": 1}
+    assert answer_scores(QUESTIONS, index, fake_model, rewrite=False) == {
+        "refused correctly": 1, "refused wrongly": 0,
+        "right page in top 5": 2, "cited the right page": 1}
 
 
 def test_report_says_when_answers_are_not_measured(index):
     report = make_report(QUESTIONS, index, None)
     assert "Checked by hand: 0 of 3." in report
     assert "not measured" in report
-    assert "1/1 (100%)" in make_report(QUESTIONS, index, fake_model)
+
+
+def test_report_compares_with_and_without_rewriting(index):
+    report = make_report(QUESTIONS, index, fake_model)
+    assert "| refused correctly | 1/1 (100%) | 1/1 (100%) |" in report
 
 
 def test_questions_file():

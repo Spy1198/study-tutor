@@ -3,7 +3,8 @@ from types import SimpleNamespace
 import pytest
 
 import answer as answer_module
-from answer import NOT_FOUND, GroqModel, add_citations, answer, build_messages
+from answer import (NOT_FOUND, GroqModel, add_citations, answer, build_messages,
+                    search_with_rewrites)
 
 HITS = [
     {"file": "bio.pdf", "page": 1, "text": "The cell membrane surrounds the cell."},
@@ -86,6 +87,34 @@ def test_empty_reply_is_an_error_and_is_not_saved(tmp_path):
     with pytest.raises(RuntimeError):
         model([{"role": "user", "content": "a"}])
     assert model.cache == {}
+
+
+def test_strong_search_is_not_rewritten(index):
+    def model(messages):
+        raise AssertionError("the model should not be called")
+    hits, tried = search_with_rewrites("diode current", index, model)
+    assert hits[0]["page"] == 7
+    assert tried == []
+
+
+def test_weak_search_is_rewritten_and_improves(index):
+    # "electricity valve" shares no word with the notes. The rewritten query does.
+    hits, tried = search_with_rewrites("electricity valve", index, lambda messages: "diode current")
+    assert tried == ["diode current"]
+    assert hits[0]["page"] == 7
+
+
+def test_stops_after_two_rewrites_and_keeps_the_better_search(index):
+    first_hits = index.search("electricity valve")
+    hits, tried = search_with_rewrites("electricity valve", index, lambda messages: "pizza")
+    assert tried == ["pizza", "pizza"]
+    assert hits == first_hits
+
+
+def test_rewriting_is_off_by_default(index):
+    calls = []
+    answer("electricity valve", index, lambda messages: calls.append(messages) or "Yes [1].")
+    assert len(calls) == 1
 
 
 def test_no_key_means_no_model(monkeypatch):

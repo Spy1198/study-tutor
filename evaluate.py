@@ -1,4 +1,4 @@
-"""Part 4: measure how good the search and the answers are.
+"""Parts 4 and 5: measure how good the search and the answers are.
 
 Run `uv run evaluate.py`. It writes the tables to results.md.
 """
@@ -31,16 +31,19 @@ def search_scores(questions, index, method):
     return top1, top5
 
 
-def answer_scores(questions, index, model):
+def answer_scores(questions, index, model, rewrite):
     """Count correct refusals, wrong refusals and answers that cite the right page."""
-    scores = {"refused correctly": 0, "refused wrongly": 0, "cited the right page": 0}
+    scores = {"refused correctly": 0, "refused wrongly": 0,
+              "right page in top 5": 0, "cited the right page": 0}
     for question in questions:
-        result = answer(question["question"], index, model)
+        result = answer(question["question"], index, model, rewrite=rewrite)
         refused = result["answer"] == NOT_FOUND
         if not question["answerable"]:
             scores["refused correctly"] += refused
         else:
             scores["refused wrongly"] += refused
+            scores["right page in top 5"] += any(
+                is_right_page(hit, question) for hit in result["hits"])
             scores["cited the right page"] += any(
                 is_right_page(hit, question) for hit in result["cited"])
     return scores
@@ -66,18 +69,16 @@ def make_report(questions, index, model):
     lines.append("")
 
     if model is None:
-        lines.append("Answers and refusals: not measured (no GROQ_API_KEY).")
+        lines.append("Answers, refusals and query rewriting: not measured (no GROQ_API_KEY).")
         return "\n".join(lines)
 
-    scores = answer_scores(questions, index, model)
-    unanswerable = len(questions) - len(answerable)
-    lines += [
-        "| Answers | Result |",
-        "|---|---|",
-        f"| Refused when the answer is not in the notes | {share(scores['refused correctly'], unanswerable)} |",
-        f"| Refused although the answer is in the notes | {share(scores['refused wrongly'], len(answerable))} |",
-        f"| Cited the right page | {share(scores['cited the right page'], len(answerable))} |",
-    ]
+    without = answer_scores(questions, index, model, rewrite=False)
+    with_rewrite = answer_scores(questions, index, model, rewrite=True)
+    lines += ["| Answers | No rewriting | With rewriting |", "|---|---|---|"]
+    for name in without:
+        # Only "refused correctly" is about the questions that have no answer.
+        total = len(questions) - len(answerable) if name == "refused correctly" else len(answerable)
+        lines.append(f"| {name} | {share(without[name], total)} | {share(with_rewrite[name], total)} |")
     return "\n".join(lines)
 
 

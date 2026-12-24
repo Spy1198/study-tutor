@@ -6,4 +6,4 @@
 | embedding | 17/25 (68%) | 24/25 (96%) |
 | combined | 15/25 (60%) | 21/25 (84%) |
 
-Answers and refusals: not measured (no GROQ_API_KEY).
+Answers, refusals and query rewriting: not measured (no GROQ_API_KEY).
