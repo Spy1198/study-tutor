@@ -6,7 +6,7 @@
     "file": "Bioinformatics for AI Engineers.pdf",
     "page": 5,
     "answer": "No, it is fixed once it has an accession number.",
-    "checked": false
+    "checked": true
   },
   {
     "id": 2,
@@ -15,7 +15,7 @@
     "file": "Bioinformatics for AI Engineers.pdf",
     "page": 19,
     "answer": "It ends with two slashes.",
-    "checked": false
+    "checked": true
   },
   {
     "id": 3,
@@ -24,7 +24,7 @@
     "file": "Biomolecules-Proteins-Carbs.pdf",
     "page": 10,
     "answer": "Quaternary structure.",
-    "checked": false
+    "checked": true
   },
   {
     "id": 4,
@@ -33,7 +33,7 @@
     "file": "Biomolecules-Proteins-Carbs.pdf",
     "page": 17,
     "answer": "Whether the OH on carbon 1 is below or above the ring.",
-    "checked": false
+    "checked": true
   },
   {
     "id": 5,
@@ -42,7 +42,7 @@
     "file": "Characteristics-Organisation of Organisms 15th Sept.pdf",
     "page": 10,
     "answer": "Homeostasis, using feedback.",
-    "checked": false
+    "checked": true
   },
   {
     "id": 6,
@@ -51,7 +51,7 @@
     "file": "Characteristics-Organisation of Organisms 15th Sept.pdf",
     "page": 13,
     "answer": "The dominant allele is expressed and the recessive one is not.",
-    "checked": false
+    "checked": true
   },
   {
     "id": 7,
@@ -60,7 +60,7 @@
     "file": "Genome Sequencing.pdf",
     "page": 5,
     "answer": "Ion Torrent.",
-    "checked": false
+    "checked": true
   },
   {
     "id": 8,
@@ -69,7 +69,7 @@
     "file": "Lec 7,8.pdf",
     "page": 3,
     "answer": "The base is thin and lightly doped, so few combine with holes.",
-    "checked": false
+    "checked": true
   },
   {
     "id": 9,
@@ -78,7 +78,7 @@
     "file": "Lec 7,8.pdf",
     "page": 8,
     "answer": "Change in collector current over change in base current; 20 to 500.",
-    "checked": false
+    "checked": true
   },
   {
     "id": 10,
@@ -87,7 +87,7 @@
     "file": "Lecture 5,6.pdf",
     "page": 28,
     "answer": "0.7 V.",
-    "checked": false
+    "checked": true
   },
   {
     "id": 11,
@@ -96,7 +96,7 @@
     "file": "Lecture 5,6.pdf",
     "page": 37,
     "answer": "Put a capacitor in parallel with the load.",
-    "checked": false
+    "checked": true
   },
   {
     "id": 12,
@@ -105,16 +105,16 @@
     "file": "Lecture 5,6.pdf",
     "page": 46,
     "answer": "A Zener diode.",
-    "checked": false
+    "checked": true
   },
   {
     "id": 13,
-    "question": "Which family of logic chips is the quickest?",
+    "question": "Which family of logic chips would I pick if I need it to run fast?",
     "answerable": true,
     "file": "Lecture _12_13.pdf",
     "page": 18,
-    "answer": "ECL.",
-    "checked": false
+    "answer": "ECL, because it provides high speed operation.",
+    "checked": true
   },
   {
     "id": 14,
@@ -123,7 +123,7 @@
     "file": "Lecture _12_13.pdf",
     "page": 20,
     "answer": "2 to the power n.",
-    "checked": false
+    "checked": true
   },
   {
     "id": 15,
@@ -132,7 +132,7 @@
     "file": "Lecture_2,3,4.pdf",
     "page": 5,
     "answer": "Active components supply energy, passive ones do not.",
-    "checked": false
+    "checked": true
   },
   {
     "id": 16,
@@ -141,7 +141,7 @@
     "file": "Lecture_2,3,4.pdf",
     "page": 37,
     "answer": "In a magnetic field.",
-    "checked": false
+    "checked": true
   },
   {
     "id": 17,
@@ -150,7 +150,7 @@
     "file": "Lecture_22_Memory_Fundamentals_RAM_ROM.pdf",
     "page": 3,
     "answer": "DRAM uses capacitors, SRAM uses flip-flops.",
-    "checked": false
+    "checked": true
   },
   {
     "id": 18,
@@ -159,7 +159,7 @@
     "file": "Lecture_22_Memory_Fundamentals_RAM_ROM.pdf",
     "page": 4,
     "answer": "EPROM.",
-    "checked": false
+    "checked": true
   },
   {
     "id": 19,
@@ -168,7 +168,7 @@
     "file": "Module_2_Lecture_9_10.pdf",
     "page": 18,
     "answer": "Converters, position encoders, K-maps, error correction.",
-    "checked": false
+    "checked": true
   },
   {
     "id": 20,
@@ -177,7 +177,7 @@
     "file": "Lecure-2 Special Topics Module-III AI-ML Applied in Biology Mechanisms.pdf",
     "page": 33,
     "answer": "Up to 40%.",
-    "checked": false
+    "checked": true
   },
   {
     "id": 21,
@@ -186,7 +186,7 @@
     "file": "Lecure-2 Special Topics Module-III AI-ML Applied in Biology Mechanisms.pdf",
     "page": 14,
     "answer": "A trained network ranked existing drugs and picked halicin.",
-    "checked": false
+    "checked": true
   },
   {
     "id": 22,
@@ -195,7 +195,7 @@
     "file": "biomolecules.pdf",
     "page": 34,
     "answer": "The phosphate is hydrophilic, the fatty acid tails are hydrophobic.",
-    "checked": false
+    "checked": true
   },
   {
     "id": 23,
@@ -204,7 +204,7 @@
     "file": "Nuceleic Acids- DNA RNA.pdf",
     "page": 19,
     "answer": "It controls when, where and how strongly genes are on.",
-    "checked": false
+    "checked": true
   },
   {
     "id": 24,
@@ -213,7 +213,7 @@
     "file": "lecture 1.pdf",
     "page": 42,
     "answer": "The vacuole stores water, nutrients and waste.",
-    "checked": false
+    "checked": true
   },
   {
     "id": 25,
@@ -222,7 +222,7 @@
     "file": "lecture 1.pdf",
     "page": 43,
     "answer": "Through pores in the nuclear envelope.",
-    "checked": false
+    "checked": true
   },
   {
     "id": 26,
@@ -231,7 +231,7 @@
     "file": null,
     "page": null,
     "answer": "Not in the notes.",
-    "checked": false
+    "checked": true
   },
   {
     "id": 27,
@@ -240,7 +240,7 @@
     "file": null,
     "page": null,
     "answer": "Not in the notes.",
-    "checked": false
+    "checked": true
   },
   {
     "id": 28,
@@ -249,7 +249,7 @@
     "file": null,
     "page": null,
     "answer": "Not in the notes.",
-    "checked": false
+    "checked": true
   },
   {
     "id": 29,
@@ -258,7 +258,7 @@
     "file": null,
     "page": null,
     "answer": "Not in the notes.",
-    "checked": false
+    "checked": true
   },
   {
     "id": 30,
@@ -267,6 +267,6 @@
     "file": null,
     "page": null,
     "answer": "Not in the notes.",
-    "checked": false
+    "checked": true
   }
 ]

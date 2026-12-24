@@ -21,27 +21,34 @@ The PDFs are my university's lecture slides, so they are not in this repo. To us
    - *Embedding*: a small model (`all-MiniLM-L6-v2`, runs on a CPU) turns text into vectors, and cosine similarity compares them.
    - *Combined*: reciprocal rank fusion, which adds up the two rankings.
 3. **Answer** (`answer.py`). Sends the best five chunks to `openai/gpt-oss-120b` on Groq as numbered sources. The model cites a number, and the code turns it into a file and page, so the model cannot make up a file name. An answer with no citation is replaced by "Not in your notes."
-4. **Search again** (also `answer.py`). If the first search looks weak, the model can rewrite the question and search again, at most two times. This is the "agentic" part. It is off by default, because I have not measured whether it helps.
+4. **Search again** (also `answer.py`). If the first search looks weak, the model can rewrite the question and search again, at most two times. This is the "agentic" part. It is off by default, because it made no difference when I measured it.
 5. **Measure** (`evaluate.py`). Runs the questions in `questions.json` and writes `results.md`.
 6. **Web page** (`app.py`) and **quiz** (`quiz.py`). The quiz hides a topic word in a sentence from the chosen file. It uses no language model.
 
 ## Results
 
-**The questions are drafts, written with Claude Code, and I have not checked them yet.** Treat these numbers as provisional.
+The 30 questions were drafted with Claude Code. I then checked each one against the page it names, and reworded one that its slide did not fully support.
 
-30 questions, 25 of them answerable. Checked by hand: 0 of 30.
+30 questions, 25 of them answerable. Checked by hand: 30 of 30.
 
 | Search | Right page first | Right page in top 5 |
 |---|---|---|
 | keyword | 14/25 (56%) | 18/25 (72%) |
-| embedding | 17/25 (68%) | 24/25 (96%) |
+| embedding | 16/25 (64%) | 24/25 (96%) |
 | combined | 15/25 (60%) | 21/25 (84%) |
 
-Answers, refusals and query rewriting: not measured (no GROQ_API_KEY).
+| Answers | No rewriting | With rewriting |
+|---|---|---|
+| refused correctly | 5/5 (100%) | 5/5 (100%) |
+| refused wrongly | 1/25 (4%) | 1/25 (4%) |
+| right page in top 5 | 24/25 (96%) | 24/25 (96%) |
+| cited the right page | 23/25 (92%) | 23/25 (92%) |
 
-Embedding search alone did better than the combined search on these questions, so it is the default for answers. The questions avoid the wording of the slides on purpose, which makes keyword search look worse than it would with exact terms.
+- **Search by meaning alone did best**, better than the combined search, so it is the default. The questions avoid the wording of the slides on purpose, which makes keyword search look worse than it would with exact terms.
+- **It refused all 5 questions that are not in the notes**, and wrongly refused 1 of the other 25. That one asked why main memory has to be "topped up". The slide calls it "refresh".
+- **Rewriting weak searches changed nothing**, because the right page was already in the top 5 for 24 of 25 questions. It only cost extra calls, so I left it off.
 
-The answers from Groq have only been tested with a fake model so far. How often the tutor refuses correctly, and whether rewriting helps, is not known yet.
+"Cited the right page" does not mean the whole answer is right. The script does not check the wording of the answers.
 
 ### Pages it could not read
 
@@ -88,15 +95,15 @@ The answers from Groq have only been tested with a fake model so far. How often 
 - The search method was chosen on the same questions that are reported here.
 - A citation shows where the model says a fact came from. The code does not check that the page supports it.
 - PDF text is marked as content and the model is told not to follow instructions in it. That lowers the risk but does not remove it.
-- With a Groq key, the question and the matching pages are sent to Groq.
+- The question and the matching pages are sent to Groq, if you use a key.
 
 ## How to run it
 
 You need [uv](https://docs.astral.sh/uv/). The first run downloads the embedding model.
 
 ```bash
-git clone https://github.com/Spy1198/Agentic-RAG.git
-cd Agentic-RAG
+git clone https://github.com/Spy1198/study-tutor.git
+cd study-tutor
 uv sync
 mkdir -p notes                   # then copy your PDFs into notes/
 uv run read_notes.py             # which pages can be read

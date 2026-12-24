@@ -20,7 +20,7 @@ from read_notes import load_notes
 
 INDEX_DIR = Path("index")
 MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"  # about 90 MB, fine on a CPU
-# The method used for answers. On my draft questions "embedding" did best (results.md).
+# The method used for answers. On my questions "embedding" did best (results.md).
 DEFAULT_METHOD = "embedding"
 
 # Words so common that matching them says nothing about the topic.

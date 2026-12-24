@@ -24,8 +24,8 @@ CACHE_FILE = Path("cache/answers.json")
 SECONDS_BETWEEN_CALLS = 20
 MAX_REPLY_TOKENS = 1000
 
-# Part 5. Off, because it is unmeasured: that needs a GROQ_API_KEY.
-# Run evaluate.py with a key, and turn it on only if results.md shows that it helps.
+# Part 5. Off, because it made no difference on my 30 questions (results.md)
+# and costs extra calls.
 REWRITE_WEAK_SEARCHES = False
 MAX_REWRITES = 2
 # Below this cosine similarity a search counts as weak. I picked it by hand from a
