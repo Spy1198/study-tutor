@@ -17,7 +17,7 @@ The PDFs are my university's lecture slides, so they are not in this repo. To us
 
 1. **Read** (`read_notes.py`). Takes the text of each page, removes footers and page numbers, and cuts it into chunks of up to 150 words. A chunk never crosses a page, so the page number is exact.
 2. **Search** (`search.py`). There are three methods:
-   - *Keyword*: BM25, written by hand. It rewards chunks that share rare words with the question.
+   - *Keyword*: BM25, implemented from scratch without a search library. It rewards chunks that share rare words with the question.
    - *Embedding*: a small model (`all-MiniLM-L6-v2`, runs on a CPU) turns text into vectors, and cosine similarity compares them.
    - *Combined*: reciprocal rank fusion, which adds up the two rankings.
 3. **Answer** (`answer.py`). Sends the best five chunks to `openai/gpt-oss-120b` on Groq as numbered sources. The model cites a number, and the code turns it into a file and page, so the model cannot make up a file name. An answer with no citation is replaced by "Not in your notes."

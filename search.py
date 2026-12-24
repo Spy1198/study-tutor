@@ -1,7 +1,7 @@
 """Part 2: find the chunks that best match a question.
 
 Three ways to search:
-  keyword   - BM25, written by hand: rewards chunks that share rare words with the question
+  keyword   - BM25, implemented from scratch: rewards chunks that share rare words with the question
   embedding - a small model turns text into vectors; similar meaning = similar direction
   combined  - merges the two rankings
 
